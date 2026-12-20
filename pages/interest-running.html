@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <link rel="icon" href="../logo.png" type="image/png"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Running — Ekhlasuzzaman Khan</title>
+  <link rel="stylesheet" href="../style.css"/>
+  <style>
+    .back-link{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted);text-decoration:none;margin-bottom:2.5rem;transition:color 0.2s;}
+    .back-link:hover{color:#0066FF;}
+    .gif-banner{position:relative;width:100%;height:440px;overflow:hidden;background-color:#FFC21A;background-image:repeating-linear-gradient(0deg,transparent 0 68px,rgba(27,27,47,0.28) 68px 70px);border-bottom:2px solid var(--ink);}
+    .gif-banner img.bg-gif{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+    .gif-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+    .gif-text-box{text-align:center;padding:2rem 3rem;max-width:640px;}
+    .gif-eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:0.75rem;display:flex;align-items:center;justify-content:center;gap:10px;}
+    .gif-eyebrow::before,.gif-eyebrow::after{content:'';width:24px;height:2px;background:#0066FF;border-radius:2px;}
+    .gif-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.4rem,6vw,4.5rem);font-weight:500;line-height:1.08;color:var(--text);margin-bottom:1rem;}
+    .gif-title em{font-style:normal;color:#0066FF;}
+    .gif-tagline{font-size:15px;color:var(--text-muted);line-height:1.8;max-width:480px;margin:0 auto;}
+    .detail-body{max-width:860px;margin:0 auto;padding:4rem 3rem;}
+    .detail-section{margin-bottom:3rem;}
+    .detail-section-title{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#0066FF;margin-bottom:1.25rem;display:flex;align-items:center;gap:10px;}
+    .detail-section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+    .detail-section p{font-size:15px;color:var(--text-muted);line-height:1.9;}
+    .detail-section p+p{margin-top:1rem;}
+    .area-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.5rem;}
+    .area-card{background:var(--surface);border:2px solid var(--ink);border-radius:var(--radius-lg);padding:1.5rem;border-left:3px solid #0066FF;transition:transform 0.2s,box-shadow 0.2s;}
+    .area-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,102,255,0.08);}
+    .area-card h3{font-size:15px;font-weight:500;margin-bottom:0.5rem;}
+    .area-card p{font-size:13px;color:var(--text-muted);line-height:1.7;}
+    .tags-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.5rem;}
+    .tag{padding:6px 14px;border-radius:20px;font-size:12px;background:rgba(0,102,255,0.08);color:#0066FF;border:1px solid rgba(0,102,255,0.2);}
+    @media(max-width:768px){.gif-banner{height:300px;}.gif-text-box{padding:1.5rem;}.detail-body{padding:3rem 1.5rem;}.area-cards{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="../index.html"><img src="../ek-logo.gif" alt="EK" style="height:34px;width:auto;vertical-align:middle;filter:brightness(0) saturate(100%) invert(42%) sepia(80%) saturate(600%) hue-rotate(350deg) brightness(95%);"></a>
+  <div class="nav-links" id="navLinks">
+    <a href="../index.html">Home</a><a href="about.html">About</a><a href="education.html">Education</a><a href="skills.html">Skills</a><a href="projects.html">Projects</a><a href="interests.html" class="active">Interests</a><a href="contact.html">Contact</a>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  <button class="dark-toggle" id="darkToggle">🌙 Dark</button>
+</nav>
+<div class="page">
+  <div class="gif-banner">
+    
+    <div class="gif-overlay">
+      <div class="gif-text-box">
+        <div class="gif-eyebrow">Interest</div>
+        <h1 class="gif-title">Running &amp;<br><em>Marathons</em></h1>
+        <p class="gif-tagline">I've run several marathons. Running is where I practise discipline, patience and finishing what I start.</p>
+      </div>
+    </div>
+  </div>
+  <div class="detail-body">
+    <a href="interests.html" class="back-link">← Back to Interests</a>
+    <div class="detail-section fade-up">
+      <div class="detail-section-title">Why I run</div>
+      <p>Running is one of the things I keep coming back to outside engineering. I have run several marathons, and each one teaches the same lesson in a different way: progress comes from showing up consistently, not from one big effort.</p>
+      <p>A marathon is a long project with a fixed deadline. You plan it, prepare for it, manage your energy, and deal with problems as they appear. That mindset carries straight into my studies and into building things.</p>
+    </div>
+    <div class="detail-section fade-up">
+      <div class="detail-section-title">What it gives me</div>
+      <div class="area-cards">
+        <div class="area-card"><h3>🔥 Discipline</h3><p>Training works only if you do it regularly, including on the days you do not feel like it.</p></div>
+        <div class="area-card"><h3>⏱️ Patience</h3><p>Long distances reward steady pacing. Going out too fast always shows up later in the race.</p></div>
+        <div class="area-card"><h3>🎯 Goal setting</h3><p>A race date turns a vague wish into a clear target with a plan behind it.</p></div>
+        <div class="area-card"><h3>💪 Endurance</h3><p>Finishing a marathon builds the confidence that long, difficult tasks can be completed.</p></div>
+      </div>
+      <div class="tags-row">
+        <span class="tag">Marathon</span><span class="tag">Endurance</span><span class="tag">Discipline</span><span class="tag">Fitness</span>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <span>&copy; 2026 Ekhlasuzzaman Khan &middot; Banasree, Dhaka, Bangladesh</span>
+</footer>
+<script data-goatcounter="https://ekhlasuzzamankhan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../main.js"></script>
+</body>
+</html>
