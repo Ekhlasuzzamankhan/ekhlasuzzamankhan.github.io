@@ -22,21 +22,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const navLinks = document.querySelector('.nav-links');
   if (ham) ham.addEventListener('click', () => navLinks.classList.toggle('open'));
 
-  // ── Dark mode ──
-  const toggle = document.getElementById('darkToggle');
-  const saved = localStorage.getItem('theme');
-  if (saved === 'dark') {
-    document.body.classList.add('dark');
-    if (toggle) toggle.textContent = '☀️ Light';
-  }
-  if (toggle) {
-    toggle.addEventListener('click', () => {
-      document.body.classList.toggle('dark');
-      const isDark = document.body.classList.contains('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      toggle.textContent = isDark ? '☀️ Light' : '🌙 Dark';
-    });
-  }
+  // ── Always light theme ──
+  document.body.classList.remove('dark');
+  try { localStorage.removeItem('theme'); } catch (e) {}
 
   // ── Visitor counter ──
   // Uses localStorage to count unique visits per browser
@@ -71,42 +59,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // 1. SPARK ARROW CURSOR
-  const cursor = document.createElement('div');
-  cursor.id = 'ez-cursor';
-  document.body.appendChild(cursor);
-
-  const NUM_SPARKS = 7;
-  const sparks = Array.from({ length: NUM_SPARKS }, (_, i) => {
-    const s = document.createElement('div');
-    s.className = 'ez-spark';
-    const size = (7 - i) + 'px';
-    s.style.cssText = 'position:fixed;left:0;top:0;width:' + size + ';height:' + size + ';border-radius:50%;pointer-events:none;z-index:99997;will-change:transform;background:#ff9a5c;';
-    s.style.opacity = (1 - i / NUM_SPARKS) * 0.85;
-    document.body.appendChild(s);
-    return s;
-  });
-
-  let mouse = { x: -200, y: -200 };
-  let sparkPos = Array(NUM_SPARKS).fill().map(() => ({ x: -200, y: -200 }));
-  let isClicking = false;
-
-  document.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-  document.addEventListener('mousedown', () => { isClicking = true; cursor.classList.add('clicking'); });
-  document.addEventListener('mouseup', () => { isClicking = false; cursor.classList.remove('clicking'); });
-
-  function animCursor() {
-    cursor.style.transform = 'translate(' + mouse.x + 'px,' + mouse.y + 'px)';
-    sparkPos = [{ x: mouse.x, y: mouse.y }, ...sparkPos.slice(0, NUM_SPARKS - 1)];
-    sparks.forEach(function(s, i) {
-      var half = parseFloat(s.style.width) / 2;
-      s.style.transform = 'translate(' + (sparkPos[i].x - half) + 'px,' + (sparkPos[i].y - half) + 'px)';
-      s.style.background = isClicking ? '#FF5A1F' : '#ff9a5c';
-    });
-    requestAnimationFrame(animCursor);
-  }
-  animCursor();
-
   // 2. INTRO (homepage only, once per session)
   const isHome = window.location.pathname === '/' || window.location.pathname.endsWith('index.html');
   if (isHome && !sessionStorage.getItem('introSeen')) {
@@ -121,30 +73,12 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => { intro.remove(); document.body.style.overflow = ''; }, 3100);
   }
 
-  // 3. LIVE CLOCK
-  const clockWrap = document.createElement('div');
-  clockWrap.id = 'ez-clock';
-  clockWrap.innerHTML = `<div class="ez-clock-time" id="ez-ct">00:00:00</div><div class="ez-clock-date" id="ez-cd">Mon 01 Jan</div>`;
-  const nav = document.querySelector('nav');
-  if (nav) { const t = nav.querySelector('.dark-toggle'); t ? nav.insertBefore(clockWrap, t) : nav.appendChild(clockWrap); }
-  const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const pad = v => String(v).padStart(2,'0');
-  function tickClock() {
-    const n = new Date();
-    const ct = document.getElementById('ez-ct');
-    const cd = document.getElementById('ez-cd');
-    if(ct) ct.textContent = `${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())}`;
-    if(cd) cd.textContent = `${DAYS[n.getDay()]} ${pad(n.getDate())} ${MONTHS[n.getMonth()]}`;
-  }
-  tickClock(); setInterval(tickClock, 1000);
-
   // 4. CIRCUIT BACKGROUND
   const hero = document.querySelector('.hero');
   if (hero) {
     const cbg = document.createElement('div');
     cbg.className = 'circuit-bg';
-    cbg.innerHTML = `<svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><g stroke="#FF5A1F" stroke-width="1" fill="none"><line x1="0" y1="80" x2="250" y2="80"/><line x1="250" y1="80" x2="250" y2="0"/><line x1="250" y1="80" x2="550" y2="80"/><line x1="550" y1="80" x2="550" y2="200"/><line x1="550" y1="200" x2="350" y2="200"/><line x1="350" y1="200" x2="350" y2="320"/><line x1="350" y1="320" x2="150" y2="320"/><line x1="150" y1="320" x2="150" y2="200"/><line x1="150" y1="200" x2="0" y2="200"/><line x1="550" y1="200" x2="750" y2="200"/><line x1="750" y1="200" x2="750" y2="80"/><line x1="750" y1="80" x2="900" y2="80"/><line x1="0" y1="400" x2="100" y2="400"/><line x1="100" y1="400" x2="100" y2="440"/><line x1="100" y1="440" x2="500" y2="440"/><line x1="500" y1="440" x2="500" y2="320"/><line x1="500" y1="320" x2="650" y2="320"/><line x1="650" y1="320" x2="650" y2="500"/><rect x="220" y="73" width="30" height="14" rx="2" fill="var(--bg)" stroke="#FF5A1F"/><rect x="520" y="73" width="30" height="14" rx="2" fill="var(--bg)" stroke="#FF5A1F"/><circle cx="250" cy="80" r="4" fill="#FF5A1F"/><circle cx="550" cy="80" r="4" fill="#FF5A1F"/><circle cx="350" cy="200" r="4" fill="#FF5A1F"/><circle cx="550" cy="200" r="4" fill="#FF5A1F"/><circle cx="750" cy="200" r="4" fill="#FF5A1F"/><circle cx="100" cy="400" r="4" fill="#FF5A1F"/><circle cx="500" cy="320" r="4" fill="#FF5A1F"/><circle r="5" fill="#FF5A1F" stroke="none"><animateMotion dur="5s" repeatCount="indefinite" path="M0,80 L250,80 L250,0"/></circle><circle r="3.5" fill="#2563eb" stroke="none" opacity="0.8"><animateMotion dur="7s" repeatCount="indefinite" path="M0,400 L100,400 L100,440 L500,440 L500,320 L650,320 L650,500"/></circle></g></svg>`;
+    cbg.innerHTML = `<svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><g stroke="#FF5A1F" stroke-width="1" fill="none"><line x1="0" y1="80" x2="250" y2="80"/><line x1="250" y1="80" x2="250" y2="0"/><line x1="250" y1="80" x2="550" y2="80"/><line x1="550" y1="80" x2="550" y2="200"/><line x1="550" y1="200" x2="350" y2="200"/><line x1="350" y1="200" x2="350" y2="320"/><line x1="350" y1="320" x2="150" y2="320"/><line x1="150" y1="320" x2="150" y2="200"/><line x1="150" y1="200" x2="0" y2="200"/><line x1="550" y1="200" x2="750" y2="200"/><line x1="750" y1="200" x2="750" y2="80"/><line x1="750" y1="80" x2="900" y2="80"/><line x1="0" y1="400" x2="100" y2="400"/><line x1="100" y1="400" x2="100" y2="440"/><line x1="100" y1="440" x2="500" y2="440"/><line x1="500" y1="440" x2="500" y2="320"/><line x1="500" y1="320" x2="650" y2="320"/><line x1="650" y1="320" x2="650" y2="500"/><rect x="220" y="73" width="30" height="14" rx="2" fill="var(--bg)" stroke="#FF5A1F"/><rect x="520" y="73" width="30" height="14" rx="2" fill="var(--bg)" stroke="#FF5A1F"/><circle cx="250" cy="80" r="4" fill="#FF5A1F"/><circle cx="550" cy="80" r="4" fill="#FF5A1F"/><circle cx="350" cy="200" r="4" fill="#FFC21A"/><circle cx="550" cy="200" r="4" fill="#FF5A1F"/><circle cx="750" cy="200" r="4" fill="#0066FF"/><circle cx="100" cy="400" r="4" fill="#FF5A1F"/><circle cx="500" cy="320" r="4" fill="#FF5A1F"/><circle r="5" fill="#FF5A1F" stroke="none"><animateMotion dur="5s" repeatCount="indefinite" path="M0,80 L250,80 L250,0"/></circle><circle r="3.5" fill="#2563eb" stroke="none" opacity="0.8"><animateMotion dur="7s" repeatCount="indefinite" path="M0,400 L100,400 L100,440 L500,440 L500,320 L650,320 L650,500"/></circle></g></svg>`;
     hero.prepend(cbg);
     hero.style.position = 'relative';
   }
@@ -179,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
 (function() {
   const bar = document.createElement('div');
   bar.id = 'scroll-bar';
-  bar.style.cssText = 'position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#FF5A1F,#ff9a5c);z-index:99999;transition:width 0.1s;border-radius:0 2px 2px 0;box-shadow:0 0 8px rgba(255,90,31,0.6);';
+  bar.style.cssText = 'position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#FF5A1F,#FFC21A,#0066FF);z-index:99999;transition:width 0.1s;border-radius:0 2px 2px 0;box-shadow:0 0 8px rgba(255,90,31,0.6);';
   document.body.appendChild(bar);
   window.addEventListener('scroll', () => {
     const total = document.documentElement.scrollHeight - window.innerHeight;
@@ -203,6 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const ctx = canvas.getContext('2d');
   const PARTICLE_COUNT = 55;
+  const COLORS = ['255,90,31', '255,194,26', '0,102,255'];
   let particles = [];
   let W, H;
 
@@ -220,7 +155,8 @@ document.addEventListener('DOMContentLoaded', () => {
       r: Math.random() * 2 + 0.5,
       vx: (Math.random() - 0.5) * 0.4,
       vy: (Math.random() - 0.5) * 0.4,
-      opacity: Math.random() * 0.5 + 0.2
+      opacity: Math.random() * 0.5 + 0.35,
+      c: COLORS[i % 3]
     });
   }
 
@@ -234,7 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Draw particle
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255,90,31,${p.opacity})`;
+      ctx.fillStyle = `rgba(${p.c},${p.opacity})`;
       ctx.fill();
 
       // Connect nearby particles
