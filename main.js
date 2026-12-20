@@ -1,4 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // ── Make sure every page has a Highlights link ──
+  const navL = document.querySelector('.nav-links');
+  if (navL && !navL.querySelector('a[href$="highlights.html"]')) {
+    const inPages = window.location.pathname.indexOf('/pages/') !== -1;
+    const hl = document.createElement('a');
+    hl.href = inPages ? 'highlights.html' : 'pages/highlights.html';
+    hl.textContent = 'Highlights';
+    const interests = navL.querySelector('a[href$="interests.html"]');
+    if (interests) navL.insertBefore(hl, interests); else navL.appendChild(hl);
+  }
+
   // ── Active nav link ──
   const page = window.location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.nav-links a').forEach(a => {
@@ -90,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
     sparks.forEach(function(s, i) {
       var half = parseFloat(s.style.width) / 2;
       s.style.transform = 'translate(' + (sparkPos[i].x - half) + 'px,' + (sparkPos[i].y - half) + 'px)';
-      s.style.background = isClicking ? '#e05c2a' : '#ff9a5c';
+      s.style.background = isClicking ? '#FF5A1F' : '#ff9a5c';
     });
     requestAnimationFrame(animCursor);
   }
@@ -133,7 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (hero) {
     const cbg = document.createElement('div');
     cbg.className = 'circuit-bg';
-    cbg.innerHTML = `<svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><g stroke="#e05c2a" stroke-width="1" fill="none"><line x1="0" y1="80" x2="250" y2="80"/><line x1="250" y1="80" x2="250" y2="0"/><line x1="250" y1="80" x2="550" y2="80"/><line x1="550" y1="80" x2="550" y2="200"/><line x1="550" y1="200" x2="350" y2="200"/><line x1="350" y1="200" x2="350" y2="320"/><line x1="350" y1="320" x2="150" y2="320"/><line x1="150" y1="320" x2="150" y2="200"/><line x1="150" y1="200" x2="0" y2="200"/><line x1="550" y1="200" x2="750" y2="200"/><line x1="750" y1="200" x2="750" y2="80"/><line x1="750" y1="80" x2="900" y2="80"/><line x1="0" y1="400" x2="100" y2="400"/><line x1="100" y1="400" x2="100" y2="440"/><line x1="100" y1="440" x2="500" y2="440"/><line x1="500" y1="440" x2="500" y2="320"/><line x1="500" y1="320" x2="650" y2="320"/><line x1="650" y1="320" x2="650" y2="500"/><rect x="220" y="73" width="30" height="14" rx="2" fill="var(--bg)" stroke="#e05c2a"/><rect x="520" y="73" width="30" height="14" rx="2" fill="var(--bg)" stroke="#e05c2a"/><circle cx="250" cy="80" r="4" fill="#e05c2a"/><circle cx="550" cy="80" r="4" fill="#e05c2a"/><circle cx="350" cy="200" r="4" fill="#e05c2a"/><circle cx="550" cy="200" r="4" fill="#e05c2a"/><circle cx="750" cy="200" r="4" fill="#e05c2a"/><circle cx="100" cy="400" r="4" fill="#e05c2a"/><circle cx="500" cy="320" r="4" fill="#e05c2a"/><circle r="5" fill="#e05c2a" stroke="none"><animateMotion dur="5s" repeatCount="indefinite" path="M0,80 L250,80 L250,0"/></circle><circle r="3.5" fill="#2563eb" stroke="none" opacity="0.8"><animateMotion dur="7s" repeatCount="indefinite" path="M0,400 L100,400 L100,440 L500,440 L500,320 L650,320 L650,500"/></circle></g></svg>`;
+    cbg.innerHTML = `<svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><g stroke="#FF5A1F" stroke-width="1" fill="none"><line x1="0" y1="80" x2="250" y2="80"/><line x1="250" y1="80" x2="250" y2="0"/><line x1="250" y1="80" x2="550" y2="80"/><line x1="550" y1="80" x2="550" y2="200"/><line x1="550" y1="200" x2="350" y2="200"/><line x1="350" y1="200" x2="350" y2="320"/><line x1="350" y1="320" x2="150" y2="320"/><line x1="150" y1="320" x2="150" y2="200"/><line x1="150" y1="200" x2="0" y2="200"/><line x1="550" y1="200" x2="750" y2="200"/><line x1="750" y1="200" x2="750" y2="80"/><line x1="750" y1="80" x2="900" y2="80"/><line x1="0" y1="400" x2="100" y2="400"/><line x1="100" y1="400" x2="100" y2="440"/><line x1="100" y1="440" x2="500" y2="440"/><line x1="500" y1="440" x2="500" y2="320"/><line x1="500" y1="320" x2="650" y2="320"/><line x1="650" y1="320" x2="650" y2="500"/><rect x="220" y="73" width="30" height="14" rx="2" fill="var(--bg)" stroke="#FF5A1F"/><rect x="520" y="73" width="30" height="14" rx="2" fill="var(--bg)" stroke="#FF5A1F"/><circle cx="250" cy="80" r="4" fill="#FF5A1F"/><circle cx="550" cy="80" r="4" fill="#FF5A1F"/><circle cx="350" cy="200" r="4" fill="#FF5A1F"/><circle cx="550" cy="200" r="4" fill="#FF5A1F"/><circle cx="750" cy="200" r="4" fill="#FF5A1F"/><circle cx="100" cy="400" r="4" fill="#FF5A1F"/><circle cx="500" cy="320" r="4" fill="#FF5A1F"/><circle r="5" fill="#FF5A1F" stroke="none"><animateMotion dur="5s" repeatCount="indefinite" path="M0,80 L250,80 L250,0"/></circle><circle r="3.5" fill="#2563eb" stroke="none" opacity="0.8"><animateMotion dur="7s" repeatCount="indefinite" path="M0,400 L100,400 L100,440 L500,440 L500,320 L650,320 L650,500"/></circle></g></svg>`;
     hero.prepend(cbg);
     hero.style.position = 'relative';
   }
@@ -149,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.getElementById('ez-overclock')) return;
     const box = document.createElement('div');
     box.id = 'ez-overclock';
-    box.innerHTML = `<div class="ez-oc-inner"><span class="ez-oc-badge">⚡</span><div class="ez-oc-title">OVERCLOCKED</div><div class="ez-oc-sub">System frequency pushed beyond rated limits.<br>EEE Engineer mode: <span style="color:#e05c2a">ACTIVATED</span></div><div class="ez-oc-grid"><div class="ez-oc-stat"><span class="ez-oc-key">CPU</span><span class="ez-oc-val" id="oc-cpu">999 MHz</span></div><div class="ez-oc-stat"><span class="ez-oc-key">VOLTAGE</span><span class="ez-oc-val">3.3V → 5V</span></div><div class="ez-oc-stat"><span class="ez-oc-key">TEMP</span><span class="ez-oc-val">🔥 CRITICAL</span></div><div class="ez-oc-stat"><span class="ez-oc-key">STATUS</span><span class="ez-oc-val" style="color:#16a34a">STABLE ✓</span></div></div><button class="ez-oc-btn">SHUTDOWN SYSTEM</button><div class="ez-oc-hint">↑↑↓↓←→←→BA — You found it.</div></div>`;
+    box.innerHTML = `<div class="ez-oc-inner"><span class="ez-oc-badge">⚡</span><div class="ez-oc-title">OVERCLOCKED</div><div class="ez-oc-sub">System frequency pushed beyond rated limits.<br>EEE Engineer mode: <span style="color:#FF5A1F">ACTIVATED</span></div><div class="ez-oc-grid"><div class="ez-oc-stat"><span class="ez-oc-key">CPU</span><span class="ez-oc-val" id="oc-cpu">999 MHz</span></div><div class="ez-oc-stat"><span class="ez-oc-key">VOLTAGE</span><span class="ez-oc-val">3.3V → 5V</span></div><div class="ez-oc-stat"><span class="ez-oc-key">TEMP</span><span class="ez-oc-val">🔥 CRITICAL</span></div><div class="ez-oc-stat"><span class="ez-oc-key">STATUS</span><span class="ez-oc-val" style="color:#16a34a">STABLE ✓</span></div></div><button class="ez-oc-btn">SHUTDOWN SYSTEM</button><div class="ez-oc-hint">↑↑↓↓←→←→BA — You found it.</div></div>`;
     document.body.appendChild(box);
     document.body.classList.add('overclocked');
     setTimeout(() => box.classList.add('ez-oc-show'), 10);
@@ -168,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
 (function() {
   const bar = document.createElement('div');
   bar.id = 'scroll-bar';
-  bar.style.cssText = 'position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#e05c2a,#ff9a5c);z-index:99999;transition:width 0.1s;border-radius:0 2px 2px 0;box-shadow:0 0 8px rgba(224,92,42,0.6);';
+  bar.style.cssText = 'position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#FF5A1F,#ff9a5c);z-index:99999;transition:width 0.1s;border-radius:0 2px 2px 0;box-shadow:0 0 8px rgba(255,90,31,0.6);';
   document.body.appendChild(bar);
   window.addEventListener('scroll', () => {
     const total = document.documentElement.scrollHeight - window.innerHeight;
@@ -223,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Draw particle
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(224,92,42,${p.opacity})`;
+      ctx.fillStyle = `rgba(255,90,31,${p.opacity})`;
       ctx.fill();
 
       // Connect nearby particles
@@ -234,7 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = `rgba(224,92,42,${0.12 * (1 - dist / 120)})`;
+          ctx.strokeStyle = `rgba(255,90,31,${0.12 * (1 - dist / 120)})`;
           ctx.lineWidth = 0.8;
           ctx.stroke();
         }
