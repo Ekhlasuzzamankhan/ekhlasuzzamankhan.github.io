@@ -186,7 +186,13 @@ body { opacity: 1; transition: opacity 0.4s ease; }
 .section-title em, .hero h1 em { font-style: normal !important; }
 
 /* ── A little more color ── */
-img[src$="ek-logo.gif"] { filter: brightness(0) saturate(100%) invert(42%) sepia(80%) saturate(600%) hue-rotate(350deg) brightness(95%) drop-shadow(2px 2px 0 #FFC21A) !important; }
+/* ── New animated EK logo (keeps its own colors, trimmed by object-fit) ── */
+img[src$="ek-logo.gif"] { filter: none !important; aspect-ratio: 793 / 474; object-fit: cover; object-position: center 48%; width: auto; }
+nav img[src$="ek-logo.gif"] { height: 54px !important; }
+.hero img[src$="ek-logo.gif"] { height: 150px !important; }
+#ez-intro img[src$="ek-logo.gif"] { height: 190px !important; animation: none; }
+nav { padding: 0.35rem 3rem; }
+@media (max-width: 768px) { nav { padding: 0.35rem 1.5rem; } nav img[src$="ek-logo.gif"] { height: 44px !important; } .hero img[src$="ek-logo.gif"] { height: 110px !important; } }
 .ez-intro-fill { background: linear-gradient(90deg, #FF5A1F, #FFC21A, #0066FF) !important; }
 footer { border-top: 6px solid; border-image: linear-gradient(90deg, #FF5A1F 0 33.3%, #FFC21A 33.3% 66.6%, #0066FF 66.6% 100%) 1; }
 .skill-pill.orange { background: rgba(255,90,31,0.14); }

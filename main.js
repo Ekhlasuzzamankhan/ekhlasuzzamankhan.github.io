@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     sessionStorage.setItem('introSeen', '1');
     const intro = document.createElement('div');
     intro.id = 'ez-intro';
-    intro.innerHTML = `<div class="ez-intro-inner"><img src="ek-logo.gif" class="ez-intro-logo" alt="EK"/><div class="ez-intro-name">Ekhlasuzzaman Khan</div><div class="ez-intro-role">EEE &nbsp;·&nbsp; NSU &nbsp;·&nbsp; Bangladesh</div><div class="ez-intro-loader"><div class="ez-intro-fill"></div></div></div><div class="ez-intro-sweep"></div>`;
+    intro.innerHTML = `<div class="ez-intro-inner"><img src="ek-logo.gif" class="ez-intro-logo" alt="EK"/><div class="ez-intro-role">EEE &nbsp;·&nbsp; NSU &nbsp;·&nbsp; Bangladesh</div><div class="ez-intro-loader"><div class="ez-intro-fill"></div></div></div><div class="ez-intro-sweep"></div>`;
     document.body.prepend(intro);
     document.body.style.overflow = 'hidden';
     setTimeout(() => intro.classList.add('ez-show'), 80);
