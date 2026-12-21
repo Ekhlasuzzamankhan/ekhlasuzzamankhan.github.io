@@ -22,9 +22,38 @@ document.addEventListener('DOMContentLoaded', () => {
   const navLinks = document.querySelector('.nav-links');
   if (ham) ham.addEventListener('click', () => navLinks.classList.toggle('open'));
 
-  // ── Always light theme ──
-  document.body.classList.remove('dark');
-  try { localStorage.removeItem('theme'); } catch (e) {}
+  // ── Torch light / pure black mode ──
+  try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark'); } catch (e) {}
+  const torchBtn = document.getElementById('darkToggle');
+  if (torchBtn) {
+    torchBtn.innerHTML = '<svg viewBox="0 0 24 40" aria-hidden="true"><g class="torch-rays"><path d="M5 35L2 39M12 36V40M19 35L22 39"/></g><rect class="torch-body" x="8" y="2" width="8" height="16" rx="2"/><path class="torch-body" d="M7 18H17L21 30H3Z"/><ellipse class="torch-lens" cx="12" cy="31" rx="9" ry="2.6"/><circle cx="12" cy="10" r="2" fill="#FFC21A"/></svg>';
+    torchBtn.setAttribute('aria-label', 'Switch torch light on or off (light / dark mode)');
+    torchBtn.title = 'Torch';
+    const playBeam = (toDark) => {
+      if (!torchBtn.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const r = torchBtn.getBoundingClientRect();
+      const x = Math.round(r.left + r.width / 2), y = Math.round(r.bottom - 6);
+      const W = window.innerWidth, H = window.innerHeight;
+      const beam = document.createElement('div');
+      beam.style.cssText = 'position:fixed;inset:0;z-index:998;pointer-events:none;background:radial-gradient(ellipse 120% 120% at ' + x + 'px ' + y + 'px, rgba(255,240,180,0.95), rgba(255,214,90,0.55) 45%, rgba(255,194,26,0) 90%);';
+      const tip = 'polygon(' + x + 'px ' + y + 'px,' + x + 'px ' + y + 'px,' + x + 'px ' + y + 'px)';
+      const wide = 'polygon(' + x + 'px ' + y + 'px,' + Math.round(-W * 0.5) + 'px ' + Math.round(H * 1.2) + 'px,' + Math.round(W * 1.5) + 'px ' + Math.round(H * 1.2) + 'px)';
+      document.body.appendChild(beam);
+      const frames = toDark
+        ? [{ clipPath: wide, opacity: 0.9 }, { clipPath: tip, opacity: 0 }]
+        : [{ clipPath: tip, opacity: 1 }, { clipPath: wide, opacity: 0.85, offset: 0.55 }, { clipPath: wide, opacity: 0 }];
+      const anim = beam.animate(frames, { duration: toDark ? 650 : 1000, easing: 'ease-out', fill: 'forwards' });
+      anim.onfinish = () => beam.remove();
+    };
+    torchBtn.addEventListener('click', () => {
+      const goDark = !document.body.classList.contains('dark');
+      playBeam(goDark);
+      document.body.classList.add('theme-fade');
+      document.body.classList.toggle('dark', goDark);
+      try { localStorage.setItem('theme', goDark ? 'dark' : 'light'); } catch (e) {}
+      setTimeout(() => document.body.classList.remove('theme-fade'), 700);
+    });
+  }
 
   // ── Visitor counter ──
   // Uses localStorage to count unique visits per browser
@@ -206,7 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const frag = document.createDocumentFragment();
       chars.forEach((ch, i) => {
         const span = document.createElement('span');
-        span.textContent = ch;
+        span.textContent = ch === ' ' ? '\u00a0' : ch;
         span.style.cssText = `display:inline-block;opacity:0;transform:translateY(20px);animation:waveIn 0.5s ease forwards;animation-delay:${i * 0.04}s;`;
         frag.appendChild(span);
       });

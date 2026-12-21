@@ -23,7 +23,7 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; display: flex; j
 .nav-links { display: flex; gap: 0.15rem; align-items: center; }
 .nav-links a { font-family: var(--mono); font-size: 13px; color: var(--text); text-decoration: none; padding: 6px 12px; border-radius: var(--radius); transition: background 0.15s; }
 .nav-links a:hover { background: var(--bg3); }
-.nav-links a.active { background: var(--accent3); color: var(--ink); font-weight: 500; }
+.nav-links a.active { background: var(--accent3); color: #1B1B2F; font-weight: 500; }
 .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
 .hamburger span { display: block; width: 22px; height: 2px; background: var(--ink); }
 .page { padding-top: 72px; min-height: 100vh; }
@@ -182,7 +182,6 @@ body.overclocked { animation:ocFlicker 0.08s infinite; }
 body { opacity: 1; transition: opacity 0.4s ease; }
 
 /* ── Always light, no toggle ── */
-.dark-toggle { display: none !important; }
 .section-title em, .hero h1 em { font-style: normal !important; }
 
 /* ── A little more color ── */
@@ -205,3 +204,29 @@ footer { border-top: 6px solid; border-image: linear-gradient(90deg, #FF5A1F 0 3
 .nav-links a:nth-child(3n+2):hover { background: rgba(255,194,26,0.4); }
 .nav-links a:nth-child(3n+3):hover { background: rgba(0,102,255,0.15); }
 .hero-eyebrow::before { background: var(--accent2); }
+
+/* ── Torch toggle + pure black mode ── */
+.dark-toggle { background: transparent; border: 2px solid var(--ink); border-radius: var(--radius-lg); padding: 2px 9px; cursor: pointer; color: var(--ink); display: flex; align-items: center; justify-content: center; transition: transform 0.15s, box-shadow 0.15s; position: relative; z-index: 1000; }
+.dark-toggle:hover { transform: translate(-2px,-2px); box-shadow: 3px 3px 0 var(--ink); }
+.dark-toggle svg { width: 24px; height: 36px; display: block; overflow: visible; }
+.torch-body { fill: #3B4252; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.torch-lens { fill: #FFC21A; transition: fill 0.3s; }
+.torch-rays { stroke: #FFC21A; stroke-width: 2.4; stroke-linecap: round; transition: opacity 0.3s; }
+body.dark .torch-lens { fill: #4A4A4A; }
+body.dark .torch-rays { opacity: 0; }
+.theme-fade, .theme-fade * { transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease !important; }
+
+body.dark {
+  --bg: #000000; --bg2: #0A0A0A; --bg3: #181818; --surface: #0D0D0D;
+  --ink: #FFF8EE; --border: rgba(255,248,238,0.22); --border-hover: rgba(255,248,238,0.5);
+  --text: #FFF8EE; --text-muted: #CFCBC4; --text-dim: #A8A39B;
+  --accent-text: #FF8A5C; --accent2: #4D9AFF; --accent2-dim: rgba(77,154,255,0.22);
+  --accent3-text: #FFC21A; --grid: rgba(255,248,238,0.06);
+}
+body.dark .btn-outline, body.dark .skill-pill.blue:hover { color: #000000; }
+body.dark .circuit-bg { opacity: 0.22; }
+body.dark #ez-intro { background: #000000; }
+body.dark .ez-intro-role { color: #FF8A5C; }
+body.dark .ez-intro-loader { border-color: #FFF8EE; background: rgba(255,248,238,0.12); }
+body.dark .gif-eyebrow, body.dark .detail-section-title, body.dark .back-link, body.dark .gif-title em { color: #FFC21A !important; }
+body.dark .tag { color: #FFF8EE !important; }
