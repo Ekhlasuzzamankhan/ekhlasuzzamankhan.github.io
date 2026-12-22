@@ -32,6 +32,17 @@
     .tags-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.5rem;}
     .tag{padding:6px 14px;border-radius:20px;font-size:12px;background:rgba(0,102,255,0.08);color:#0066FF;border:1px solid rgba(0,102,255,0.2);}
     @media(max-width:768px){.gif-banner{height:300px;}.gif-text-box{padding:1.5rem;}.detail-body{padding:3rem 1.5rem;}.area-cards{grid-template-columns:1fr;}}
+  
+    .race { display:flex; gap:26px; align-items:center; background:var(--surface); border:2px solid var(--ink); border-radius:var(--radius-lg); padding:18px 24px; margin-bottom:18px; }
+    .race img { height:200px; width:auto; flex-shrink:0; }
+    .race-badge { display:inline-block; background:#FFC21A; color:#1B1B2F; font-family:var(--mono); font-size:11px; letter-spacing:1px; text-transform:uppercase; padding:3px 10px; border:2px solid #1B1B2F; margin-bottom:8px; }
+    .race h3 { font-size:22px; font-weight:700; line-height:1.2; margin-bottom:6px; }
+    .race-meta { font-size:13px; color:var(--text-muted); margin-bottom:12px; }
+    .race-stats { display:flex; flex-wrap:wrap; gap:10px; }
+    .race-stat { border:2px solid var(--ink); border-radius:4px; padding:6px 12px; }
+    .race-stat b { display:block; font-family:var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--text-dim); font-weight:500; }
+    .race-stat span { font-size:18px; font-weight:700; }
+    @media (max-width:600px) { .race { flex-direction:column; text-align:center; } .race-stats { justify-content:center; } }
   </style>
 </head>
 <body>
@@ -56,6 +67,33 @@
   </div>
   <div class="detail-body">
     <a href="interests.html" class="back-link">← Back to Interests</a>
+    <div class="detail-section fade-up">
+      <div class="detail-section-title">My marathons</div>
+      <div class="race">
+        <img src="../medal-sprint-dhaka-move.gif" alt="Sprint Dhaka Move 4.6 miles finisher medal, spinning" />
+        <div>
+          <span class="race-badge">My first marathon</span>
+          <h3>Sprint Dhaka Move</h3>
+          <p class="race-meta">2 October 2026 &middot; Hatirjheel, Dhaka</p>
+          <div class="race-stats">
+            <div class="race-stat"><b>Distance</b><span>4.6 miles</span></div>
+            <div class="race-stat"><b>Finish time</b><span>1:08:46</span></div>
+            <div class="race-stat"><b>Pace</b><span>14:57 /mi</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="race">
+        <img src="../medal-essab-fire-102.gif" alt="ESSAB Fire International Marathon 102 finisher medal, spinning" />
+        <div>
+          <h3>ESSAB Fire International Marathon 102</h3>
+          <p class="race-meta">28 November 2026 &middot; 300 Feet, Purbachal, Dhaka</p>
+          <div class="race-stats">
+            <div class="race-stat"><b>Category</b><span>10 km</span></div>
+            <div class="race-stat"><b>Chip time</b><span>1:26:09</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="detail-section fade-up">
       <div class="detail-section-title">Why I run</div>
       <p>Running is one of the things I keep coming back to outside engineering. I have run several marathons, and each one teaches the same lesson in a different way: progress comes from showing up consistently, not from one big effort.</p>
