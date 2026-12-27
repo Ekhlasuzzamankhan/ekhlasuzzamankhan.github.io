@@ -254,6 +254,10 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('load', () => {
     document.body.style.opacity = '1';
   });
+  // Coming back with the browser Back button restores the page from cache with opacity 0 — show it again
+  window.addEventListener('pageshow', () => {
+    document.body.style.opacity = '1';
+  });
 
   // Fade out on nav link click
   document.querySelectorAll('a').forEach(a => {
