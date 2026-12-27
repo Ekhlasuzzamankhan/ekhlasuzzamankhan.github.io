@@ -246,28 +246,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ═══════════════════════════════════════════
 // FEATURE: FADE PAGE TRANSITIONS
-// ═══════════════════════════════════════════
 (function() {
-  // Fade in on load
+  const show = () => { document.body.style.opacity = '1'; };
   document.body.style.opacity = '0';
   document.body.style.transition = 'opacity 0.4s ease';
-  window.addEventListener('load', () => {
-    document.body.style.opacity = '1';
-  });
-  // Coming back with the browser Back button restores the page from cache with opacity 0 — show it again
-  window.addEventListener('pageshow', () => {
-    document.body.style.opacity = '1';
-  });
+  // Fade in as soon as the page structure is ready (do not wait for big images)
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+  window.addEventListener('load', show);
+  // Back / Forward button: the browser may restore the page exactly as it was left (invisible)
+  window.addEventListener('pageshow', show);
+  window.addEventListener('visibilitychange', () => { if (!document.hidden) show(); });
+  setTimeout(show, 1200);
 
-  // Fade out on nav link click
   document.querySelectorAll('a').forEach(a => {
     const href = a.getAttribute('href');
     if (!href || href.startsWith('#') || href.startsWith('mailto') || href.startsWith('tel') || href.startsWith('http') || a.hasAttribute('download')) return;
     a.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0 || a.target === '_blank') return;
       e.preventDefault();
       document.body.style.opacity = '0';
       setTimeout(() => { window.location.href = href; }, 380);
+      setTimeout(show, 1800);
     });
   });
 })();
-
